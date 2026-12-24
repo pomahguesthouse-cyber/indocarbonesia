@@ -32,8 +32,7 @@
  */
 
 @theme inline {
-  --font-sans: "DM Sans", sans-serif;
-  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: Archivo, "Segoe UI", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -78,23 +77,23 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.978 0.012 87);
-  --foreground: oklch(0.27 0.025 145);
-  --card: oklch(0.988 0.007 87);
+  --background: oklch(0.808 0.159 80.3);
+  --foreground: oklch(0.192 0.028 71.3);
+  --card: oklch(0.994 0.007 88.6);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.39 0.055 148);
-  --primary-foreground: oklch(0.978 0.012 87);
-  --secondary: oklch(0.95 0.017 100);
+  --primary: oklch(0.512 0.183 32.8);
+  --primary-foreground: oklch(1 0 89.9);
+  --secondary: oklch(0.928 0.038 85.3);
   --secondary-foreground: var(--foreground);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.49 0.016 125);
-  --accent: oklch(0.93 0.025 130);
+  --muted-foreground: oklch(0.421 0.045 75.2);
+  --accent: oklch(0.928 0.038 85.3);
   --accent-foreground: var(--primary);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.89 0.018 100);
+  --border: oklch(0.859 0.034 82);
   --input: var(--border);
   --ring: var(--primary);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -174,19 +173,5 @@
     html {
       scroll-behavior: auto;
     }
-  }
-}
-
-@utility section-label {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-@utility nav-link {
-  transition: color 150ms ease;
-  &:hover {
-    color: var(--primary);
   }
 }

@@ -30,4 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
-- Use TanStack Start with strict TypeScript and Tailwind semantic tokens for this single-page company introduction, keeping future additions compatible with the scaffold.
+- Use TanStack Start with strict TypeScript and Tailwind semantic tokens for the app shell, keeping future additions compatible with the scaffold.
+- The page is the simulation in `src/sim/` (plain JavaScript, own scoped CSS). Do not rewrite it as React or react-three-fiber, and keep `three` at exactly 0.147.0.

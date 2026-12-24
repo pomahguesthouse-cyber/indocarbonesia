@@ -1,6 +1,6 @@
 # Indocarbonesia
 
-buat landing page sederhana. Judul Proyek Carbonesia
+PKS Biochar Activated Carbon Simulation: simulasi 3D dari biochar sampai karbon aktif jadi, dengan tab Perhitungan bisnis. Mesin simulasinya ada di `src/sim/`.
 
 This project was built with [Lovable](https://lovable.dev).
 
