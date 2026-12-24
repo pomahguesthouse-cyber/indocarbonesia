@@ -640,4 +640,12 @@
   ul {
     list-style: disc;
   }
+  #view > .card {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    max-width: calc(100% - 32px);
+  }
 }
