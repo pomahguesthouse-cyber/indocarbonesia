@@ -1,7 +1,7 @@
 // Kerangka halaman. Isinya diatur app.js, jadi React tidak menggambar ulang bagian ini.
 export const markup = `<section id="hero">
 <div id="view"><div id="tags"></div></div>
-<header><h1>PKS Biochar Activated Carbon Simulation</h1><nav class="tabs" aria-label="Halaman"><button data-tab="simulasi">Simulasi 3D</button><button data-tab="bisnis">Perhitungan bisnis</button></nav></header>
+<header><div class="merek"><img src="/logo-indocarbonesia.png" alt="Indocarbonesia" width="1016" height="180"><h1>PKS Biochar Activated Carbon Simulation</h1></div><nav class="tabs" aria-label="Halaman"><button data-tab="simulasi">Simulasi 3D</button><button data-tab="bisnis">Perhitungan bisnis</button></nav></header>
 <div id="clock"><div class="run"><button id="play" class="pri">Jalankan</button><button id="again">Ulang dari nol</button>
 <select id="speed" aria-label="Kecepatan simulasi"><option value="0.5">30 menit per detik</option><option value="2" selected>2 jam per detik</option><option value="8">8 jam per detik</option><option value="24">1 hari per detik</option></select></div>
 <div class="tools"><label for="preset">Skenario</label><select id="preset"></select><button id="reset">Setelan awal</button></div>
@@ -34,7 +34,7 @@ export const markup = `<section id="hero">
 <p><b>Pakai untuk membandingkan pilihan, bukan sebagai jaminan mutu atau dasar memesan mesin.</b> Hasil uji lab biochar dan uji aktivasi vendor harus menggantikan angka di atas.</p></section>
 </div>
 <section id="bisnis" hidden>
-<header><h1>Perhitungan bisnis</h1><nav class="tabs" aria-label="Halaman"><button data-tab="simulasi">Simulasi 3D</button><button data-tab="bisnis">Perhitungan bisnis</button></nav></header>
+<header><div class="merek"><img src="/logo-indocarbonesia.png" alt="Indocarbonesia" width="1016" height="180"><h1>Perhitungan bisnis</h1></div><nav class="tabs" aria-label="Halaman"><button data-tab="simulasi">Simulasi 3D</button><button data-tab="bisnis">Perhitungan bisnis</button></nav></header>
 <div class="card" id="bAtas"><div id="bProduksi"></div><div class="tools"><label for="preset2">Skenario produksi</label><select id="preset2"></select><button id="bReset">Kembalikan angka awal</button></div></div>
 <div class="bgrid"><form id="bform" class="card" autocomplete="off"></form><aside class="card" id="bHasil" aria-live="polite"></aside></div>
 <div class="low">

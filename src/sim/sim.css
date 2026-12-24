@@ -648,4 +648,29 @@
     height: fit-content;
     max-width: calc(100% - 32px);
   }
+  .merek {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 22px;
+  }
+  .merek img {
+    display: block;
+    box-sizing: content-box;
+    height: 40px;
+    width: auto;
+    max-width: none;
+    background: light-dark(transparent, #fffdf8);
+    border-radius: 6px;
+  }
+  @media (max-width: 700px) {
+    .merek img {
+      height: 32px;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .merek img {
+      padding: 5px 9px;
+    }
+  }
 }
