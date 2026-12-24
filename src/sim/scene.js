@@ -451,7 +451,7 @@ export function createScene(view, tags, S, onPick, stok, ambil) {
       go = null;
     } else go = { ...g, k: 0, p0: cam.position.clone(), t0: C.target.clone() };
   }
-  // sudut awal dipilih Faizal: 6 derajat dari kiri, 53 derajat dari atas lantai
+  // sudut awal: 6 derajat dari kiri, 53 derajat dari atas lantai
   const HOME = new T.Vector3().setFromSphericalCoords(
     1,
     ((90 - 53.2) * Math.PI) / 180,
