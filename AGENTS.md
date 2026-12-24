@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start with strict TypeScript and Tailwind semantic tokens for this single-page company introduction, keeping future additions compatible with the scaffold.
