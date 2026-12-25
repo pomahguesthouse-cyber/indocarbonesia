@@ -177,9 +177,7 @@ function Beranda() {
         <section id="products" className={`${wadah} scroll-mt-20 pb-20 pt-10`}>
           <p className="label-bagian">{t.productsLabel}</p>
           <h2 className="judul-bagian">{t.productsTitle}</h2>
-          <p className="mt-2 text-lg leading-relaxed text-muted-foreground">
-            {t.productsText}
-          </p>
+          <p className="mt-2 text-lg leading-relaxed text-muted-foreground">{t.productsText}</p>
           <div className="mt-7 grid gap-7 min-[1000px]:grid-cols-2">
             {produk.map(({ id, gambar }) => (
               <article key={id} className="relative overflow-hidden rounded-md bg-[#f0efeb]">

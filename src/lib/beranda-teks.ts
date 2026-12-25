@@ -15,7 +15,7 @@ const en = {
   productsLabel: "Our products",
   productsTitle: "Choose your carbon grade",
   productsText:
-    "Both grades are made from biochar, produced from palm kernel shell (PKS) and then activated with steam.",
+    "Both grades are made from palm kernel shell (PKS) biochar that is activated with steam.",
   source: "Raw material: palm kernel shell (PKS) biochar",
   details: "View details",
   close: "Close",
@@ -88,8 +88,7 @@ const id: Teks = {
   explore: "Lihat Produk",
   productsLabel: "Produk kami",
   productsTitle: "Pilih jenis karbon Anda",
-  productsText:
-    "Kedua jenis dibuat dari biochar, yaitu cangkang sawit (PKS) yang sudah diarangkan, lalu diaktivasi dengan uap.",
+  productsText: "Kedua jenis dibuat dari biochar cangkang sawit (PKS) yang diaktivasi dengan uap.",
   source: "Bahan baku: biochar cangkang sawit (PKS)",
   details: "Lihat rincian",
   close: "Tutup",
