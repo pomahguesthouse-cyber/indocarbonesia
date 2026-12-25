@@ -554,10 +554,11 @@
     }
   }
   @media (600px <= width < 800px) {
-    min-height: max(90svh, calc(30rem + var(--tinggi-header)));
+    /* Layar dalam ponsel lipat: hero menutupi seluruh layar. */
+    min-height: max(100svh, calc(30rem + var(--tinggi-header)));
   }
   @media (800px <= width < 1000px) {
-    height: max(90svh, calc(343px + var(--tinggi-header)));
+    height: max(100svh, calc(343px + var(--tinggi-header)));
   }
 }
 
@@ -599,53 +600,99 @@
   }
 }
 
+/* Animasi logo di tengah hero selama video dimuat. */
 @utility hero-muat {
   position: absolute;
-  inset: auto 0 0;
+  inset: var(--tinggi-header) 0 0;
   z-index: 3;
-  > span {
-    display: block;
-    padding: 0 1.25rem 0.5rem;
-    text-align: right;
-    font-size: 1.1rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  pointer-events: none;
+  transition:
+    opacity 500ms ease,
+    visibility 500ms;
+  svg {
+    width: clamp(6.5rem, 22vmin, 11rem);
+    height: auto;
+  }
+  p {
+    font-size: 1.25rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 6px rgb(1 11 12 / 0.9);
   }
-  > div {
-    height: 6px;
-    background: rgb(255 255 255 / 0.25);
-    > div {
-      height: 100%;
-      background: #66f3ce;
-      transform-origin: left;
-      transition: transform 150ms linear;
+}
+
+@utility hero-muat-selesai {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@keyframes daun-bergoyang {
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@utility logo-muat {
+  overflow: visible;
+  mask path {
+    transition: stroke-dashoffset 200ms linear;
+  }
+  .logo-muat-daun {
+    transform-origin: 108px 82px;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: daun-bergoyang 1.8s ease-in-out infinite;
+    }
+    path {
+      transform-origin: 108px 82px;
+      transition: transform 250ms ease-out;
     }
   }
 }
 
-@utility hero-putar {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 3;
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(1 26 28 / 0.55);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
-  svg {
-    width: 1.15rem;
-    height: 1.15rem;
-  }
-  &:hover {
-    background: rgb(1 26 28 / 0.8);
+@keyframes panah-turun {
+  50% {
+    transform: translateY(7px);
   }
 }
 
-/* Foto atau video tampil dulu, lalu teks hero muncul sekitar 2,5 detik kemudian. */
+@utility hero-panah {
+  position: absolute;
+  bottom: 1rem;
+  left: calc(50% - 1.5rem);
+  z-index: 3;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  svg {
+    width: 2rem;
+    height: 2rem;
+    filter: drop-shadow(0 0 5px rgb(1 11 12 / 0.8));
+  }
+  &:hover {
+    color: #66f3ce;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    animation: teks-hero-muncul 700ms ease-out 2800ms backwards;
+    svg {
+      animation: panah-turun 1.8s ease-in-out infinite;
+    }
+  }
+}
+
+/* Teks, tirai, dan panah menunggu sampai pemuatan selesai. */
+@utility hero-memuat {
+  .hero-isi > *,
+  .hero-tirai,
+  .hero-panah {
+    animation-play-state: paused;
+  }
+}
+
+/* Setelah pemuatan selesai film tampil dulu, lalu teks hero sekitar 2,5 detik kemudian. */
 @keyframes teks-hero-muncul {
   from {
     visibility: hidden;

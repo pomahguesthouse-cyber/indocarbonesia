@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Globe, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Globe, Menu, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 
 import { FormPenawaran } from "@/components/FormPenawaran";
 import { HeroVideo } from "@/components/HeroVideo";
@@ -44,6 +44,8 @@ function Beranda() {
   const [bahasa, setBahasa] = useState<Bahasa>("en");
   const [aktif, setAktif] = useState<string>("home");
   const [diAtasHero, setDiAtasHero] = useState(true);
+  const [heroSiap, setHeroSiap] = useState(false);
+  const tandaiSiap = useCallback(() => setHeroSiap(true), []);
   const [menu, setMenu] = useState(false);
   const [rinci, setRinci] = useState<(typeof produk)[number]["id"] | null>(null);
   const [jenis, setJenis] = useState(0);
@@ -170,16 +172,8 @@ function Beranda() {
       </header>
 
       <main>
-        <section id="home" className="hero">
-          <img
-            src="/images/hero-carbon.webp"
-            alt=""
-            width={2458}
-            height={842}
-            fetchPriority="high"
-            className="hero-foto"
-          />
-          <HeroVideo t={t.video} />
+        <section id="home" className={`hero ${heroSiap ? "" : "hero-memuat"}`}>
+          <HeroVideo t={t.video} siap={heroSiap} onSiap={tandaiSiap} />
           <div className="hero-isi">
             <p className="hero-label">
               {t.eyebrow}
@@ -198,6 +192,9 @@ function Beranda() {
               {t.explore} <ArrowRight aria-hidden />
             </a>
           </div>
+          <a href="#products" aria-label={t.explore} className="hero-panah">
+            <ArrowDown aria-hidden />
+          </a>
         </section>
 
         <section id="products" className={`${wadah} scroll-mt-20 pb-20 pt-10`}>
