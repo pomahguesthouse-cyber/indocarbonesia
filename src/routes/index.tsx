@@ -109,7 +109,7 @@ function Beranda() {
 
   return (
     <div className="beranda min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-white">
+      <header className="sticky top-0 z-40 border-b [@media(height<500px)]:static border-border/60 bg-white">
         <div className="kepala">
           <a href="#home" aria-label="Indocarbonesia" className="kepala-logo">
             <Logo className="h-full w-auto" />
@@ -134,7 +134,7 @@ function Beranda() {
           </button>
         </div>
         {menu && (
-          <div className="grid justify-items-start gap-4 border-t px-5 pb-7 pt-4 min-[1000px]:hidden">
+          <div className="grid justify-items-start gap-4 border-t px-5 pb-7 pt-4 min-[600px]:hidden">
             {tautan}
             {pilihan}
             <a href="#quote" onClick={() => setMenu(false)} className="tombol-gelap">
@@ -165,7 +165,7 @@ function Beranda() {
               {t.title[1]}
             </h1>
             <p className="hero-teks">
-              {t.lead[0]} <br className="hidden min-[1000px]:block" />
+              {t.lead[0]} <br className="hidden min-[800px]:block" />
               {t.lead[1]}
             </p>
             <a href="#products" className="tombol-mint">
