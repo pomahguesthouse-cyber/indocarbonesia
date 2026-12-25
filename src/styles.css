@@ -591,6 +591,9 @@
   inset: 0;
   z-index: 1;
   background: linear-gradient(rgb(1 11 12 / 0.68) 45%, rgb(1 11 12 / 0.1) 80%);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tirai-muncul 900ms ease-out 2000ms backwards;
+  }
   @media (width >= 800px) {
     background: linear-gradient(90deg, rgb(1 11 12 / 0.78) 25%, rgb(1 11 12 / 0) 72%);
   }
@@ -642,9 +645,38 @@
   }
 }
 
+/* Foto atau video tampil dulu, lalu teks hero muncul sekitar 2,5 detik kemudian. */
+@keyframes teks-hero-muncul {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes tirai-muncul {
+  from {
+    opacity: 0;
+  }
+}
+
 @utility hero-isi {
   position: relative;
   z-index: 2;
+  @media (prefers-reduced-motion: no-preference) {
+    > * {
+      animation: teks-hero-muncul 700ms ease-out 2300ms backwards;
+    }
+    > :nth-child(2) {
+      animation-delay: 2420ms;
+    }
+    > :nth-child(3) {
+      animation-delay: 2540ms;
+    }
+    > :nth-child(4) {
+      animation-delay: 2660ms;
+    }
+  }
   padding: 2.75rem 1.25rem 11rem;
   @media (width >= 800px) {
     display: flex;
