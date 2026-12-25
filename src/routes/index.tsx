@@ -13,9 +13,9 @@ import {
 } from "@/components/ui/dialog";
 import { teks, type Bahasa } from "@/lib/beranda-teks";
 
-const title = "Indocarbonesia | Activated Carbon from Indonesia";
+const title = "Indocarbonesia | Activated Carbon from PKS Biochar";
 const description =
-  "Activated carbon from Indonesian palm kernel shell for water treatment, air purification and industrial processes.";
+  "Activated carbon made from palm kernel shell (PKS) biochar in Indonesia, for water treatment, air purification and industrial processes.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -177,6 +177,9 @@ function Beranda() {
         <section id="products" className={`${wadah} scroll-mt-20 pb-20 pt-10`}>
           <p className="label-bagian">{t.productsLabel}</p>
           <h2 className="judul-bagian">{t.productsTitle}</h2>
+          <p className="mt-2 text-lg leading-relaxed text-muted-foreground">
+            {t.productsText}
+          </p>
           <div className="mt-7 grid gap-7 min-[1000px]:grid-cols-2">
             {produk.map(({ id, gambar }) => (
               <article key={id} className="relative overflow-hidden rounded-md bg-[#f0efeb]">
@@ -274,6 +277,7 @@ function Beranda() {
                     {detail.text}
                   </DialogDescription>
                 </DialogHeader>
+                <p className="mt-4 font-semibold text-primary">{t.source}</p>
                 <h3 className="mt-5 font-bold">{detail.usesTitle}</h3>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   {detail.uses.map((u) => (

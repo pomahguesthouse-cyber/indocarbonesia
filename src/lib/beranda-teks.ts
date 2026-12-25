@@ -5,15 +5,18 @@ const en = {
   menu: "Menu",
   quote: "Request a Quote",
   language: "Language",
-  eyebrow: "Palm kernel shell carbon",
+  eyebrow: "Made from PKS biochar",
   title: ["Activated Carbon", "from Indonesia."],
   lead: [
-    "We manufacture and supply activated carbon for",
+    "Made from palm kernel shell (PKS) biochar for",
     "water treatment, air purification and industrial processes.",
   ],
   explore: "Explore Products",
   productsLabel: "Our products",
   productsTitle: "Choose your carbon grade",
+  productsText:
+    "Both grades are made from biochar, produced from palm kernel shell (PKS) and then activated with steam.",
+  source: "Raw material: palm kernel shell (PKS) biochar",
   details: "View details",
   close: "Close",
   products: {
@@ -48,9 +51,9 @@ const en = {
     },
   ],
   aboutLabel: "About us",
-  aboutTitle: "From palm kernel shell to activated carbon",
+  aboutTitle: "From PKS biochar to activated carbon",
   about:
-    "Indocarbonesia turns palm kernel shell, a by-product of palm oil mills, into activated carbon. The shell is first made into biochar. Steam at high temperature then opens the fine pores that let the carbon adsorb substances from water and air.",
+    "Indocarbonesia makes activated carbon from PKS biochar. PKS is palm kernel shell, a by-product of palm oil mills. The shell is first heated with little oxygen until it becomes biochar. Steam at high temperature then opens the fine pores that let the carbon adsorb substances from water and air.",
   quoteTitle: "Tell us what you need",
   quoteText: "Share the grade, the quantity and how you plan to use it.",
   form: {
@@ -76,15 +79,18 @@ const id: Teks = {
   menu: "Menu",
   quote: "Minta Penawaran",
   language: "Bahasa",
-  eyebrow: "Karbon cangkang sawit",
+  eyebrow: "Dibuat dari biochar PKS",
   title: ["Karbon Aktif", "dari Indonesia."],
   lead: [
-    "Kami memproduksi dan memasok karbon aktif untuk",
+    "Dibuat dari biochar cangkang sawit (PKS) untuk",
     "pengolahan air, pemurnian udara, dan proses industri.",
   ],
   explore: "Lihat Produk",
   productsLabel: "Produk kami",
   productsTitle: "Pilih jenis karbon Anda",
+  productsText:
+    "Kedua jenis dibuat dari biochar, yaitu cangkang sawit (PKS) yang sudah diarangkan, lalu diaktivasi dengan uap.",
+  source: "Bahan baku: biochar cangkang sawit (PKS)",
   details: "Lihat rincian",
   close: "Tutup",
   products: {
@@ -119,9 +125,9 @@ const id: Teks = {
     },
   ],
   aboutLabel: "Tentang kami",
-  aboutTitle: "Dari cangkang sawit menjadi karbon aktif",
+  aboutTitle: "Dari biochar PKS menjadi karbon aktif",
   about:
-    "Indocarbonesia mengolah cangkang sawit, hasil samping pabrik kelapa sawit, menjadi karbon aktif. Cangkang lebih dulu dijadikan biochar. Uap bersuhu tinggi lalu membuka pori halus yang membuat karbon mampu menyerap zat dari air dan udara.",
+    "Indocarbonesia membuat karbon aktif dari biochar PKS. PKS (palm kernel shell) adalah cangkang sawit, hasil samping pabrik kelapa sawit. Cangkang lebih dulu dipanaskan dengan sedikit oksigen sampai menjadi biochar. Uap bersuhu tinggi lalu membuka pori halus yang membuat karbon mampu menyerap zat dari air dan udara.",
   quoteTitle: "Sampaikan kebutuhan Anda",
   quoteText: "Tuliskan jenis karbon, jumlah, dan rencana pemakaiannya.",
   form: {
