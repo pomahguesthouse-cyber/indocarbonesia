@@ -12,6 +12,7 @@ const en = {
     "water treatment, air purification and industrial processes.",
   ],
   explore: "Explore Products",
+  video: { loading: "Loading video", play: "Play video", pause: "Pause video" },
   productsLabel: "Our products",
   productsTitle: "Choose your carbon grade",
   productsText:
@@ -86,6 +87,7 @@ const id: Teks = {
     "pengolahan air, pemurnian udara, dan proses industri.",
   ],
   explore: "Lihat Produk",
+  video: { loading: "Memuat video", play: "Putar video", pause: "Jeda video" },
   productsLabel: "Produk kami",
   productsTitle: "Pilih jenis karbon Anda",
   productsText: "Kedua jenis dibuat dari biochar cangkang sawit (PKS) yang diaktivasi dengan uap.",

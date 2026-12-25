@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Globe, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { FormPenawaran } from "@/components/FormPenawaran";
+import { HeroVideo } from "@/components/HeroVideo";
 import { Logo } from "@/components/Logo";
 import {
   Dialog,
@@ -178,6 +179,7 @@ function Beranda() {
             fetchPriority="high"
             className="hero-foto"
           />
+          <HeroVideo t={t.video} />
           <div className="hero-isi">
             <p className="hero-label">
               {t.eyebrow}

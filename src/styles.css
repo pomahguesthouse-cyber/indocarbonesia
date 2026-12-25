@@ -261,14 +261,14 @@
     background:
       linear-gradient(rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.02)), rgb(1 26 28 / 0.14);
     /* Meredupkan foto di balik kaca supaya teks putih dan mint tetap terbaca. */
-    backdrop-filter: blur(18px) saturate(1.7) brightness(0.58);
+    backdrop-filter: blur(18px) saturate(1.7) brightness(0.45);
   }
   .menu-buka {
     border-color: rgb(255 255 255 / 0.2);
     background: rgb(1 26 28 / 0.78);
   }
   .tombol-gelap {
-    background: rgb(255 255 255 / 0.14);
+    background: rgb(255 255 255 / 0.1);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
     &:hover {
       background: rgb(255 255 255 / 0.24);
@@ -536,14 +536,6 @@
   overflow: hidden;
   background: #010b0c;
   color: oklch(1 0 0);
-  /* Menggelapkan foto di belakang teks pada layar ponsel dan tablet. */
-  &::before {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(rgb(1 11 12 / 0.66) 42%, rgb(1 11 12 / 0) 74%);
-    content: "";
-  }
   h1 {
     margin-top: 0.9rem;
     font-size: clamp(1.6rem, 8.6vw, 4rem);
@@ -554,9 +546,6 @@
   @media (width >= 800px) {
     min-height: 0;
     height: calc(var(--u) * 527 + var(--tinggi-header));
-    &::before {
-      display: none;
-    }
     h1 {
       margin-top: calc(var(--u) * 16);
       font-size: calc(var(--u) * 69);
@@ -583,6 +572,72 @@
   }
   @media (800px <= width < 1000px) {
     object-position: 22% 50%;
+  }
+}
+
+@utility hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 700ms ease;
+}
+
+/* Menggelapkan foto dan video di belakang teks. */
+@utility hero-tirai {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgb(1 11 12 / 0.68) 45%, rgb(1 11 12 / 0.1) 80%);
+  @media (width >= 800px) {
+    background: linear-gradient(90deg, rgb(1 11 12 / 0.78) 25%, rgb(1 11 12 / 0) 72%);
+  }
+}
+
+@utility hero-muat {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  > span {
+    display: block;
+    padding: 0 1.25rem 0.5rem;
+    text-align: right;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 6px rgb(1 11 12 / 0.9);
+  }
+  > div {
+    height: 6px;
+    background: rgb(255 255 255 / 0.25);
+    > div {
+      height: 100%;
+      background: #66f3ce;
+      transform-origin: left;
+      transition: transform 150ms linear;
+    }
+  }
+}
+
+@utility hero-putar {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(1 26 28 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  &:hover {
+    background: rgb(1 26 28 / 0.8);
   }
 }
 
