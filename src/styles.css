@@ -835,29 +835,21 @@
 }
 
 @utility slider-bingkai {
+  position: relative;
   overflow: hidden;
   height: var(--tinggi-slider);
-  cursor: grab;
   touch-action: pan-y pinch-zoom;
-  &:active {
-    cursor: grabbing;
-  }
   @media (width >= 600px) {
     width: 60%;
     mask-image: linear-gradient(90deg, #000 86%, transparent);
   }
 }
 
-@utility slider-jalur {
-  display: flex;
-  height: 100%;
-}
-
 @utility slider-gambar {
-  position: relative;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  flex: 0 0 100%;
-  min-width: 0;
+  transition: opacity 900ms ease-in-out;
 }
 
 @utility slider-karung {

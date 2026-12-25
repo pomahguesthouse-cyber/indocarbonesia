@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
+import { useEffect, useRef, useState } from "react";
 
 const JEDA_MS = 4000;
+const USAP_PX = 40;
 
 type Props = {
   nama: string;
@@ -12,32 +12,24 @@ type Props = {
 };
 
 /**
- * Isi kartu produk: gambar kemasan dan karbon aktif yang berganti terus, dengan nama produk
+ * Isi kartu produk: gambar kemasan dan karbon aktif yang memudar bergantian, dengan nama produk
  * di sampingnya. Bisa diusap atau dipilih lewat titik. Berhenti saat ditunjuk atau difokus.
  */
 export function SliderProduk({ nama, gambar, karung, t, children }: Props) {
-  const [bingkai, slider] = useEmblaCarousel({ loop: true, duration: 32 });
   const [aktif, setAktif] = useState(0);
   const [tahan, setTahan] = useState(false);
+  const awalUsap = useRef<number | null>(null);
 
-  useEffect(() => {
-    if (!slider) return;
-    const catat = () => setAktif(slider.selectedScrollSnap());
-    slider.on("select", catat);
-    return () => {
-      slider.off("select", catat);
-    };
-  }, [slider]);
+  const ganti = () => setAktif((n) => (n + 1) % t.slides.length);
 
-  // Bergantung pada `aktif` supaya hitungan mulai lagi setelah pengunjung menggeser sendiri.
+  // Bergantung pada `aktif` supaya hitungan mulai lagi setelah pengunjung memilih sendiri.
   useEffect(() => {
-    if (!slider || tahan) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (tahan || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const jam = setInterval(() => {
-      if (!document.hidden) slider.scrollNext();
+      if (!document.hidden) setAktif((n) => (n + 1) % t.slides.length);
     }, JEDA_MS);
     return () => clearInterval(jam);
-  }, [slider, tahan, aktif]);
+  }, [tahan, aktif, t.slides.length]);
 
   return (
     <div
@@ -50,30 +42,44 @@ export function SliderProduk({ nama, gambar, karung, t, children }: Props) {
       onBlur={() => setTahan(false)}
       className="slider-produk"
     >
-      <div ref={bingkai} className="slider-bingkai">
-        <div className="slider-jalur">
-          <div className="slider-gambar" aria-hidden={aktif !== 0}>
-            <img
-              src={karung}
-              alt={`${nama}, ${t.pack}`}
-              width={683}
-              height={979}
-              loading="lazy"
-              draggable={false}
-              className="slider-karung"
-            />
-          </div>
-          <div className="slider-gambar" aria-hidden={aktif !== 1}>
-            <img
-              src={gambar}
-              alt={nama}
-              width={1412}
-              height={478}
-              loading="lazy"
-              draggable={false}
-              className="slider-karbon"
-            />
-          </div>
+      <div
+        className="slider-bingkai"
+        onPointerDown={(e) => {
+          awalUsap.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          const awal = awalUsap.current;
+          awalUsap.current = null;
+          if (awal !== null && Math.abs(e.clientX - awal) > USAP_PX) ganti();
+        }}
+      >
+        <div
+          className={`slider-gambar ${aktif === 0 ? "opacity-100" : "opacity-0"}`}
+          aria-hidden={aktif !== 0}
+        >
+          <img
+            src={karung}
+            alt={`${nama}, ${t.pack}`}
+            width={683}
+            height={979}
+            loading="lazy"
+            draggable={false}
+            className="slider-karung"
+          />
+        </div>
+        <div
+          className={`slider-gambar ${aktif === 1 ? "opacity-100" : "opacity-0"}`}
+          aria-hidden={aktif !== 1}
+        >
+          <img
+            src={gambar}
+            alt={nama}
+            width={1412}
+            height={478}
+            loading="lazy"
+            draggable={false}
+            className="slider-karbon"
+          />
         </div>
       </div>
       <div className="slider-teks">
@@ -85,7 +91,7 @@ export function SliderProduk({ nama, gambar, karung, t, children }: Props) {
               type="button"
               aria-label={label}
               aria-current={aktif === i}
-              onClick={() => slider?.scrollTo(i)}
+              onClick={() => setAktif(i)}
             />
           ))}
         </div>
