@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,8 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project architecture
+
 - Use TanStack Start with strict TypeScript and Tailwind semantic tokens for the app shell, keeping future additions compatible with the scaffold.
-- The page is the simulation in `src/sim/` (plain JavaScript, own scoped CSS). Do not rewrite it as React or react-three-fiber, and keep `three` at exactly 0.147.0.
+- `/` is the company page, `/masuk` the login, `/simulasi` the simulation. `/simulasi` requires a signed-in user: keep its markup behind `requireSupabaseAuth` in `src/lib/simulasi.functions.ts`, and keep public sign-up off.
+- The simulation lives in `src/sim/` (plain JavaScript, own scoped CSS). Do not rewrite it as React or react-three-fiber, and keep `three` at exactly 0.147.0.

@@ -33,6 +33,7 @@
 
 @theme inline {
   --font-sans: Archivo, "Segoe UI", sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -173,5 +174,37 @@
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+/* Halaman depan dan halaman masuk: palet krem dan hijau, terpisah dari palet simulasi. */
+.beranda {
+  --background: oklch(0.978 0.012 87);
+  --foreground: oklch(0.27 0.025 145);
+  --card: oklch(0.988 0.007 87);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.39 0.055 148);
+  --primary-foreground: oklch(0.978 0.012 87);
+  --secondary: oklch(0.95 0.017 100);
+  --muted-foreground: oklch(0.49 0.016 125);
+  --accent: oklch(0.93 0.025 130);
+  --accent-foreground: var(--primary);
+  --border: oklch(0.89 0.018 100);
+  --input: var(--border);
+  --ring: var(--primary);
+  font-family: "DM Sans", sans-serif;
+}
+
+@utility section-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+@utility nav-link {
+  transition: color 150ms ease;
+  &:hover {
+    color: var(--primary);
   }
 }

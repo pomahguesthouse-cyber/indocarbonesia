@@ -81,15 +81,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PKS Biochar Activated Carbon Simulation" },
+      { title: "Indocarbonesia" },
       {
         name: "description",
-        content: "Simulasi 3D pengolahan biochar cangkang sawit menjadi karbon aktif.",
+        content: "Indocarbonesia, perusahaan penghasil karbon aktif.",
       },
-      { property: "og:title", content: "PKS Biochar Activated Carbon Simulation" },
+      { property: "og:title", content: "Indocarbonesia" },
       {
         property: "og:description",
-        content: "Simulasi 3D pengolahan biochar cangkang sawit menjadi karbon aktif.",
+        content: "Indocarbonesia, perusahaan penghasil karbon aktif.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
