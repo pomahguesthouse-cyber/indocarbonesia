@@ -202,20 +202,30 @@ function Beranda() {
           <h2 className="judul-bagian">{t.productsTitle}</h2>
           <p className="mt-2 text-lg leading-relaxed text-muted-foreground">{t.productsText}</p>
           <div className="mt-7 grid gap-7 min-[1000px]:grid-cols-2">
-            {produk.map(({ id, gambar }) => (
+            {produk.map(({ id, gambar, karung }) => (
               <article key={id} className="relative overflow-hidden rounded-md bg-[#f0efeb]">
-                <img
-                  src={gambar}
-                  alt=""
-                  width={1412}
-                  height={478}
-                  loading="lazy"
-                  className="w-full object-cover object-right max-[999px]:h-[240px] max-[639px]:h-[170px]"
-                />
-                <div className="flex flex-col justify-center px-5 pb-3 pt-5 sm:absolute sm:inset-0 sm:py-5 sm:max-[999px]:pl-10 min-[1000px]:pl-[calc(var(--u)*48)]">
+                <div className="relative h-[290px] min-[600px]:h-[340px] min-[1000px]:h-[calc(var(--u)*410)]">
+                  <img
+                    src={gambar}
+                    alt=""
+                    width={1412}
+                    height={478}
+                    loading="lazy"
+                    className="absolute inset-x-0 bottom-0 h-[62%] w-full object-cover object-right [mask-image:linear-gradient(transparent,black_25%)]"
+                  />
+                  <img
+                    src={karung}
+                    alt={`${t.products[id].name.join(" ")}, ${t.pack}`}
+                    width={683}
+                    height={979}
+                    loading="lazy"
+                    className="absolute bottom-[4%] left-1/2 h-[91%] w-auto -translate-x-1/2 drop-shadow-[0_10px_12px_rgb(1_26_28/0.35)] min-[600px]:left-auto min-[600px]:right-[8%] min-[600px]:translate-x-0"
+                  />
+                </div>
+                <div className="flex flex-col justify-center px-5 pb-3 pt-5 min-[600px]:absolute min-[600px]:inset-0 min-[600px]:py-5 min-[600px]:pl-10 min-[1000px]:pl-[calc(var(--u)*48)]">
                   <h3 className="judul-produk">
                     {t.products[id].name.map((baris) => (
-                      <span key={baris} className="sm:block">
+                      <span key={baris} className="min-[600px]:block">
                         {baris}{" "}
                       </span>
                     ))}
