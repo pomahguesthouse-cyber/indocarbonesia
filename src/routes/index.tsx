@@ -1,224 +1,313 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Droplets, Factory, Wind } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import carbonImage from "@/assets/karbon-aktif.asset.json";
+import { ArrowRight, ArrowUpRight, Globe, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { FormPenawaran } from "@/components/FormPenawaran";
+import { Logo } from "@/components/Logo";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { teks, type Bahasa } from "@/lib/beranda-teks";
+
+const title = "Indocarbonesia | Activated Carbon from Indonesia";
+const description =
+  "Activated carbon from Indonesian palm kernel shell for water treatment, air purification and industrial processes.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Indocarbonesia | Perusahaan karbon aktif" },
-      {
-        name: "description",
-        content:
-          "Kenali Indocarbonesia, perusahaan penghasil karbon aktif, dan manfaat karbon aktif untuk filtrasi serta kebutuhan industri.",
-      },
-      { property: "og:title", content: "Indocarbonesia" },
-      {
-        property: "og:description",
-        content: "Mengenal karbon aktif dan perannya dalam kehidupan yang lebih bersih.",
-      },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap",
-      },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: Index,
+  component: Beranda,
 });
 
-function Index() {
-  return (
-    <div id="beranda" className="beranda min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-7 md:px-12">
-        <a href="#beranda" aria-label="Indocarbonesia, beranda">
-          <img
-            src="/logo-indocarbonesia.png"
-            alt="Indocarbonesia"
-            width={1016}
-            height={180}
-            className="h-7 w-auto md:h-9"
-          />
-        </a>
-        <nav
-          aria-label="Navigasi utama"
-          className="flex items-center gap-5 text-xs sm:gap-9 sm:text-sm"
+const bagian = ["home", "products", "applications", "about"] as const;
+const produk = [
+  { id: "granular", gambar: "/images/granular.webp" },
+  { id: "powdered", gambar: "/images/powdered.webp" },
+] as const;
+const KUNCI = "bahasa";
+const wadah = "mx-auto w-full max-w-[1520px] px-5 md:px-12";
+
+function Beranda() {
+  const [bahasa, setBahasa] = useState<Bahasa>("en");
+  const [aktif, setAktif] = useState<string>("home");
+  const [menu, setMenu] = useState(false);
+  const [rinci, setRinci] = useState<(typeof produk)[number]["id"] | null>(null);
+  const [jenis, setJenis] = useState(0);
+  const t = teks[bahasa];
+
+  useEffect(() => {
+    if (localStorage.getItem(KUNCI) === "id") setBahasa("id");
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = bahasa;
+    return () => {
+      document.documentElement.lang = "id";
+    };
+  }, [bahasa]);
+
+  // Tandai menu sesuai bagian yang sedang melewati sepertiga atas layar.
+  useEffect(() => {
+    const amati = new IntersectionObserver(
+      (isi) => isi.forEach((e) => e.isIntersecting && setAktif(e.target.id)),
+      { rootMargin: "-33% 0px -66% 0px" },
+    );
+    bagian.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) amati.observe(el);
+    });
+    return () => amati.disconnect();
+  }, []);
+
+  function pilihBahasa(b: Bahasa) {
+    setBahasa(b);
+    localStorage.setItem(KUNCI, b);
+  }
+
+  const tautan = bagian.map((id) => (
+    <a
+      key={id}
+      href={`#${id}`}
+      aria-current={aktif === id ? "location" : undefined}
+      onClick={() => setMenu(false)}
+      className="tautan-menu"
+    >
+      {t.nav[id]}
+    </a>
+  ));
+
+  const pilihan = (
+    <div role="group" aria-label={t.language} className="flex items-center gap-3">
+      <Globe aria-hidden className="size-7" strokeWidth={1.6} />
+      {(["en", "id"] as const).map((b) => (
+        <button
+          key={b}
+          type="button"
+          aria-pressed={bahasa === b}
+          onClick={() => pilihBahasa(b)}
+          className="min-h-11 px-1 font-semibold uppercase aria-pressed:text-primary [&+&]:border-l"
         >
-          <a className="nav-link" href="#tentang">
-            Tentang
+          {b}
+        </button>
+      ))}
+    </div>
+  );
+
+  const detail = rinci && t.products[rinci];
+
+  return (
+    <div className="beranda min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-white">
+        <div className={`${wadah} flex h-[72px] items-center justify-between gap-6 xl:h-[85px]`}>
+          <a href="#home" aria-label="Indocarbonesia" className="shrink-0">
+            <Logo className="h-10 w-auto shrink-0 sm:h-12 2xl:h-[58px]" />
           </a>
-          <a className="nav-link" href="#manfaat">
-            Manfaat
-          </a>
-          <Link className="nav-link" to="/simulasi">
-            Simulasi
-          </Link>
-          <a
-            className="hidden items-center gap-2 rounded-full border border-primary/25 px-5 py-2.5 text-primary transition-colors hover:bg-accent sm:flex"
-            href="#karbon-aktif"
+          <nav
+            aria-label={t.menu}
+            className="hidden items-center gap-8 whitespace-nowrap xl:flex 2xl:gap-14"
           >
-            Kenali produk <ArrowRight className="size-4" />
-          </a>
-        </nav>
+            {tautan}
+          </nav>
+          <div className="hidden items-center gap-6 xl:flex 2xl:gap-9">
+            {pilihan}
+            <a href="#quote" className="tombol-gelap">
+              {t.quote} <ArrowUpRight aria-hidden className="size-5" />
+            </a>
+          </div>
+          <button
+            type="button"
+            aria-label={t.menu}
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
+            className="grid size-11 place-items-center xl:hidden"
+          >
+            {menu ? <X className="size-7" /> : <Menu className="size-7" />}
+          </button>
+        </div>
+        {menu && (
+          <div className={`${wadah} grid justify-items-start gap-5 border-t pb-7 pt-5 xl:hidden`}>
+            {tautan}
+            {pilihan}
+            <a href="#quote" onClick={() => setMenu(false)} className="tombol-gelap">
+              {t.quote} <ArrowUpRight aria-hidden className="size-5" />
+            </a>
+          </div>
+        )}
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-16 pt-9 md:grid-cols-2 md:gap-14 md:px-12 md:pb-20 md:pt-12">
-          <div className="pb-2">
-            <p className="mb-7 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-primary">
-              <span className="h-px w-7 bg-primary" /> Dari alam, untuk kehidupan
-            </p>
-            <h1 className="font-display text-6xl leading-[1.08] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-              Indo
-              <br className="sm:hidden" />
-              <span className="text-primary">carbonesia</span>
-            </h1>
-            <p className="mt-7 max-w-md text-lg leading-relaxed text-foreground/80">
-              Karbon aktif untuk
-              <br className="hidden lg:block" /> dunia yang lebih bersih.
-            </p>
-            <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">
-              Kami adalah perusahaan penghasil karbon aktif. Mengenalkan material dengan manfaat
-              besar untuk filtrasi, pemurnian, dan berbagai kebutuhan industri.
-            </p>
-            <Button asChild className="mt-8 h-12 rounded-full px-6 text-sm font-medium shadow-none">
-              <a href="#tentang">
-                Mengenal Indocarbonesia <ArrowRight className="ml-4 size-4" />
-              </a>
-            </Button>
-            <div className="mt-12 flex items-center gap-3 text-xs text-muted-foreground">
-              <span className="size-2 rounded-full bg-primary" /> Material sederhana. Manfaat yang
-              berarti.
-            </div>
-          </div>
-          <figure className="relative">
-            <img
-              src={carbonImage.url}
-              alt="Ilustrasi butiran karbon aktif dalam mangkuk dengan latar alami"
-              fetchPriority="high"
-              className="aspect-[4/4.6] w-full rounded-t-[160px] rounded-b-2xl object-cover md:rounded-t-[210px]"
-            />
-            <figcaption className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-xl bg-background/95 px-5 py-4 text-sm backdrop-blur-sm">
-              <div>
-                <span className="block text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                  Mengenal material
-                </span>
-                <span className="mt-1 block font-medium">Karbon aktif</span>
-              </div>
-              <span className="rounded-full border border-border px-3 py-1.5 text-[10px] text-muted-foreground">
-                Ilustrasi produk
-              </span>
-            </figcaption>
-          </figure>
-        </section>
-
-        <section id="tentang" className="scroll-mt-8 border-y border-border bg-secondary/60">
-          <div className="mx-auto grid max-w-7xl gap-6 px-6 py-14 md:grid-cols-[1fr_1.5fr] md:gap-20 md:px-12 md:py-16">
-            <div>
-              <p className="section-label">01 / Tentang kami</p>
-              <h2 className="mt-4 font-display text-4xl leading-tight">Mengenal Indocarbonesia.</h2>
-            </div>
-            <div className="self-center">
-              <p className="text-lg leading-8">
-                Bergerak dalam produksi karbon aktif, Indocarbonesia hadir untuk memperkenalkan
-                potensi material ini kepada lebih banyak orang.
-              </p>
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                Melalui halaman ini, kenali apa itu karbon aktif dan bagaimana material berpori ini
-                berperan dalam proses penyerapan zat tertentu.
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section
-          id="karbon-aktif"
-          className="mx-auto grid max-w-7xl scroll-mt-8 gap-8 px-6 py-16 md:grid-cols-[1fr_1.5fr] md:gap-20 md:px-12 md:py-20"
+          id="home"
+          className="relative scroll-mt-24 overflow-hidden bg-[#010b0c] text-white"
         >
-          <div>
-            <p className="section-label">02 / Material kami</p>
-            <h2 className="mt-4 font-display text-4xl leading-tight">
-              Kecil bentuknya.
-              <br />
-              Besar perannya.
-            </h2>
-          </div>
-          <div>
-            <h3 className="text-xl font-medium">Apa itu karbon aktif?</h3>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              Karbon aktif adalah material berbasis karbon yang diproses untuk membentuk banyak pori
-              kecil. Struktur ini memberikan permukaan yang luas untuk mengadsorpsi—atau mengikat
-              pada permukaannya—zat tertentu dari air maupun udara.
+          <img
+            src="/images/hero-carbon.webp"
+            alt=""
+            width={2458}
+            height={842}
+            fetchPriority="high"
+            className="h-64 w-full object-cover object-[78%_50%] sm:h-96 xl:absolute xl:inset-0 xl:h-full xl:object-right"
+          />
+          {/* Menjaga teks tetap terbaca saat foto terpotong di layar laptop kecil. */}
+          <div
+            aria-hidden
+            className="absolute inset-0 hidden bg-linear-to-r from-[#010b0c] from-35% to-transparent to-65% xl:block 2xl:hidden"
+          />
+          <div
+            className={`${wadah} relative flex flex-col justify-center py-10 xl:min-h-[528px] xl:py-16 min-[1800px]:min-h-[620px]`}
+          >
+            <p className="flex items-center gap-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#66f3ce] md:text-xl">
+              {t.eyebrow}
+              <span aria-hidden className="hidden h-0.5 w-[200px] bg-current sm:block" />
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {["Struktur berpori", "Material adsorben", "Beragam aplikasi"].map((label) => (
-                <span
-                  key={label}
-                  className="rounded-full border border-border px-4 py-2 text-xs text-primary"
-                >
-                  {label}
-                </span>
+            <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1] tracking-[-0.02em] sm:text-6xl xl:text-[4.5rem]">
+              {t.title[0]}
+              <br />
+              {t.title[1]}
+            </h1>
+            <p className="mt-6 max-w-[640px] text-lg leading-snug md:text-2xl md:leading-[1.28]">
+              {t.lead}
+            </p>
+            <a href="#products" className="tombol-mint mt-8 self-start">
+              {t.explore} <ArrowRight aria-hidden className="size-7" />
+            </a>
+          </div>
+        </section>
+
+        <section id="products" className={`${wadah} scroll-mt-20 pb-20 pt-10`}>
+          <p className="label-bagian">{t.productsLabel}</p>
+          <h2 className="judul-bagian">{t.productsTitle}</h2>
+          <div className="mt-7 grid gap-7 lg:grid-cols-2">
+            {produk.map(({ id, gambar }) => (
+              <article key={id} className="relative overflow-hidden rounded-md bg-[#f0efeb]">
+                <img
+                  src={gambar}
+                  alt=""
+                  width={1412}
+                  height={478}
+                  loading="lazy"
+                  className="h-[170px] w-full object-cover object-right sm:h-[240px] xl:h-auto"
+                />
+                <div className="flex flex-col justify-center px-5 pb-3 pt-5 sm:absolute sm:inset-0 sm:py-5 sm:pl-10 xl:pl-12">
+                  <h3 className="text-[1.6rem] font-bold leading-[1.02] tracking-[-0.01em] sm:text-4xl xl:text-[2.4rem]">
+                    {t.products[id].name.map((baris) => (
+                      <span key={baris} className="sm:block">
+                        {baris}{" "}
+                      </span>
+                    ))}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setRinci(id)}
+                    aria-label={`${t.details}: ${t.products[id].name.join(" ")}`}
+                    className="mt-2 inline-flex min-h-11 items-center gap-2 self-start text-lg font-semibold text-primary xl:text-xl"
+                  >
+                    <span className="border-b border-current">{t.details}</span>
+                    <ArrowUpRight aria-hidden className="size-6" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="applications" className="scroll-mt-20 bg-white">
+          <div className={`${wadah} py-20`}>
+            <p className="label-bagian">{t.applicationsLabel}</p>
+            <h2 className="judul-bagian">{t.applicationsTitle}</h2>
+            <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+              {t.applications.map((a) => (
+                <div key={a.title} className="border-t-2 border-primary pt-5">
+                  <h3 className="text-2xl font-bold">{a.title}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{a.text}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="manfaat" className="mx-auto max-w-7xl scroll-mt-8 px-6 pb-20 md:px-12">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <section id="about" className={`${wadah} scroll-mt-20 py-20`}>
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="section-label">03 / Manfaat karbon aktif</p>
-              <h2 className="mt-4 font-display text-4xl">Lebih dekat dengan keseharian.</h2>
+              <p className="label-bagian">{t.aboutLabel}</p>
+              <h2 className="judul-bagian text-balance">{t.aboutTitle}</h2>
             </div>
-            <ArrowDown className="size-5 text-primary" />
+            <p className="max-w-[65ch] text-xl leading-relaxed lg:pt-9">{t.about}</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {[
-              {
-                icon: Droplets,
-                title: "Pengolahan air",
-                description:
-                  "Digunakan pada sistem filtrasi untuk membantu mengurangi zat organik, bau, dan rasa tertentu dalam air.",
-              },
-              {
-                icon: Wind,
-                title: "Pemurnian udara",
-                description:
-                  "Membantu mengadsorpsi senyawa tertentu yang menyebabkan bau dalam sistem penyaringan udara.",
-              },
-              {
-                icon: Factory,
-                title: "Kebutuhan industri",
-                description:
-                  "Berperan dalam berbagai proses pemurnian dan pemisahan, sesuai karakteristik material serta aplikasinya.",
-              },
-            ].map(({ icon: Icon, title, description }) => (
-              <article key={title} className="rounded-2xl border border-border bg-card p-7">
-                <div className="mb-7 flex size-11 items-center justify-center rounded-full bg-accent text-primary">
-                  <Icon className="size-5" strokeWidth={1.5} />
-                </div>
-                <h3 className="text-lg font-medium">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">{description}</p>
-              </article>
-            ))}
+        </section>
+
+        <section id="quote" className="scroll-mt-20 bg-[#02343b] text-white">
+          <div className={`${wadah} grid gap-10 py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16`}>
+            <div>
+              <h2 className="judul-bagian text-balance">{t.quoteTitle}</h2>
+              <p className="mt-4 max-w-md text-xl leading-relaxed text-white/80">{t.quoteText}</p>
+            </div>
+            <FormPenawaran t={t} jenis={jenis} onJenis={setJenis} />
           </div>
-          <p className="mt-5 text-xs leading-6 text-muted-foreground">
-            Pemilihan dan penggunaan karbon aktif perlu disesuaikan dengan kebutuhan serta
-            spesifikasi teknis aplikasinya.
-          </p>
         </section>
       </main>
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-7 text-xs text-muted-foreground md:px-12">
+
+      <footer className="bg-white">
+        <div
+          className={`${wadah} flex flex-wrap items-center justify-between gap-5 py-8 text-muted-foreground`}
+        >
           <p>© 2026 Indocarbonesia</p>
-          <p>Karbon aktif. Potensi alami.</p>
-          <a href="#beranda" className="nav-link">
-            Kembali ke atas ↑
-          </a>
+          <Link to="/simulasi" className="inline-flex min-h-11 items-center hover:text-primary">
+            {t.simulation}
+          </Link>
         </div>
       </footer>
+
+      <Dialog open={rinci !== null} onOpenChange={(buka) => !buka && setRinci(null)}>
+        <DialogContent className="beranda max-h-[90vh] max-w-xl overflow-y-auto bg-white p-0 text-foreground">
+          {rinci && detail && (
+            <>
+              <img
+                src={produk.find((p) => p.id === rinci)?.gambar}
+                alt=""
+                className="h-48 w-full object-cover object-right"
+              />
+              <div className="px-6 pb-7">
+                <DialogHeader className="text-left">
+                  <DialogTitle className="text-3xl font-bold">{detail.name.join(" ")}</DialogTitle>
+                  <DialogDescription className="text-base leading-relaxed">
+                    {detail.text}
+                  </DialogDescription>
+                </DialogHeader>
+                <h3 className="mt-5 font-bold">{detail.usesTitle}</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {detail.uses.map((u) => (
+                    <li key={u}>{u}</li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-muted-foreground">{t.spec}</p>
+                <a
+                  href="#quote"
+                  onClick={() => {
+                    setJenis(rinci === "granular" ? 0 : 1);
+                    setRinci(null);
+                  }}
+                  className="tombol-gelap mt-6"
+                >
+                  {t.quote} <ArrowUpRight aria-hidden className="size-5" />
+                </a>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

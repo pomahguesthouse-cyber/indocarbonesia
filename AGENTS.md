@@ -35,4 +35,5 @@ use the editor.
 
 - Use TanStack Start with strict TypeScript and Tailwind semantic tokens for the app shell, keeping future additions compatible with the scaffold.
 - `/` is the company page, `/masuk` the login, `/simulasi` the simulation. `/simulasi` requires a signed-in user: keep its markup behind `requireSupabaseAuth` in `src/lib/simulasi.functions.ts`, and keep public sign-up off.
+- The company page texts (English and Indonesian) are in `src/lib/beranda-teks.ts`; the sales contact is in `src/lib/kontak.ts`. The quote form appears once a contact is set.
 - The simulation lives in `src/sim/` (plain JavaScript, own scoped CSS). Do not rewrite it as React or react-three-fiber, and keep `three` at exactly 0.147.0.

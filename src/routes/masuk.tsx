@@ -1,6 +1,7 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
+import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -50,13 +51,7 @@ function Masuk() {
     <main className="beranda grid min-h-screen place-items-center bg-background px-6 py-12 text-foreground">
       <div className="w-full max-w-sm">
         <Link to="/" aria-label="Kembali ke halaman depan">
-          <img
-            src="/logo-indocarbonesia.png"
-            alt="Indocarbonesia"
-            width={1016}
-            height={180}
-            className="h-9 w-auto"
-          />
+          <Logo className="h-12 w-auto" />
         </Link>
         <h1 className="mt-10 text-2xl font-semibold">Masuk ke simulasi</h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -90,7 +85,7 @@ function Masuk() {
               {gagal}
             </p>
           )}
-          <Button type="submit" disabled={memuat} className="h-11">
+          <Button type="submit" disabled={memuat} className="h-12 text-base">
             {memuat ? "Memeriksa…" : "Masuk"}
           </Button>
         </form>
