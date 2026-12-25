@@ -37,7 +37,7 @@ const produk = [
   { id: "powdered", gambar: "/images/powdered.webp" },
 ] as const;
 const KUNCI = "bahasa";
-const wadah = "mx-auto w-full max-w-[1520px] px-5 md:px-12";
+const wadah = "wadah";
 
 function Beranda() {
   const [bahasa, setBahasa] = useState<Bahasa>("en");
@@ -89,15 +89,15 @@ function Beranda() {
   ));
 
   const pilihan = (
-    <div role="group" aria-label={t.language} className="flex items-center gap-3">
-      <Globe aria-hidden className="size-7" strokeWidth={1.6} />
+    <div role="group" aria-label={t.language} className="pilihan-bahasa">
+      <Globe aria-hidden strokeWidth={1.7} />
       {(["en", "id"] as const).map((b) => (
         <button
           key={b}
           type="button"
           aria-pressed={bahasa === b}
           onClick={() => pilihBahasa(b)}
-          className="min-h-11 px-1 font-semibold uppercase aria-pressed:text-primary [&+&]:border-l"
+          className="tombol-bahasa"
         >
           {b}
         </button>
@@ -110,20 +110,17 @@ function Beranda() {
   return (
     <div className="beranda min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-white">
-        <div className={`${wadah} flex h-[72px] items-center justify-between gap-6 xl:h-[85px]`}>
-          <a href="#home" aria-label="Indocarbonesia" className="shrink-0">
-            <Logo className="h-10 w-auto shrink-0 sm:h-12 2xl:h-[58px]" />
+        <div className="kepala">
+          <a href="#home" aria-label="Indocarbonesia" className="kepala-logo">
+            <Logo className="h-full w-auto" />
           </a>
-          <nav
-            aria-label={t.menu}
-            className="hidden items-center gap-8 whitespace-nowrap xl:flex 2xl:gap-14"
-          >
+          <nav aria-label={t.menu} className="kepala-menu">
             {tautan}
           </nav>
-          <div className="hidden items-center gap-6 xl:flex 2xl:gap-9">
+          <div className="kepala-kanan">
             {pilihan}
             <a href="#quote" className="tombol-gelap">
-              {t.quote} <ArrowUpRight aria-hidden className="size-5" />
+              {t.quote} <ArrowUpRight aria-hidden />
             </a>
           </div>
           <button
@@ -131,57 +128,48 @@ function Beranda() {
             aria-label={t.menu}
             aria-expanded={menu}
             onClick={() => setMenu(!menu)}
-            className="grid size-11 place-items-center xl:hidden"
+            className="kepala-tombol"
           >
             {menu ? <X className="size-7" /> : <Menu className="size-7" />}
           </button>
         </div>
         {menu && (
-          <div className={`${wadah} grid justify-items-start gap-5 border-t pb-7 pt-5 xl:hidden`}>
+          <div className="grid justify-items-start gap-4 border-t px-5 pb-7 pt-4 min-[1000px]:hidden">
             {tautan}
             {pilihan}
             <a href="#quote" onClick={() => setMenu(false)} className="tombol-gelap">
-              {t.quote} <ArrowUpRight aria-hidden className="size-5" />
+              {t.quote} <ArrowUpRight aria-hidden />
             </a>
           </div>
         )}
       </header>
 
       <main>
-        <section
-          id="home"
-          className="relative scroll-mt-24 overflow-hidden bg-[#010b0c] text-white"
-        >
+        <section id="home" className="hero">
           <img
             src="/images/hero-carbon.webp"
             alt=""
             width={2458}
             height={842}
             fetchPriority="high"
-            className="h-64 w-full object-cover object-[78%_50%] sm:h-96 xl:absolute xl:inset-0 xl:h-full xl:object-right"
+            className="hero-foto"
           />
-          {/* Menjaga teks tetap terbaca saat foto terpotong di layar laptop kecil. */}
-          <div
-            aria-hidden
-            className="absolute inset-0 hidden bg-linear-to-r from-[#010b0c] from-35% to-transparent to-65% xl:block 2xl:hidden"
-          />
-          <div
-            className={`${wadah} relative flex flex-col justify-center py-10 xl:min-h-[528px] xl:py-16 min-[1800px]:min-h-[620px]`}
-          >
-            <p className="flex items-center gap-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#66f3ce] md:text-xl">
+          <div className="hero-isi">
+            <p className="hero-label">
               {t.eyebrow}
-              <span aria-hidden className="hidden h-0.5 w-[200px] bg-current sm:block" />
+              <span aria-hidden />
             </p>
-            <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1] tracking-[-0.02em] sm:text-6xl xl:text-[4.5rem]">
+            <h1>
               {t.title[0]}
               <br />
               {t.title[1]}
             </h1>
-            <p className="mt-6 max-w-[640px] text-lg leading-snug md:text-2xl md:leading-[1.28]">
-              {t.lead}
+            <p className="hero-teks">
+              {t.lead[0]} <br className="hidden min-[1000px]:block" />
+              {t.lead[1]}
             </p>
-            <a href="#products" className="tombol-mint mt-8 self-start">
-              {t.explore} <ArrowRight aria-hidden className="size-7" />
+            <a href="#products" className="tombol-mint">
+              {t.explore} <ArrowRight aria-hidden />
             </a>
           </div>
         </section>
@@ -189,7 +177,7 @@ function Beranda() {
         <section id="products" className={`${wadah} scroll-mt-20 pb-20 pt-10`}>
           <p className="label-bagian">{t.productsLabel}</p>
           <h2 className="judul-bagian">{t.productsTitle}</h2>
-          <div className="mt-7 grid gap-7 lg:grid-cols-2">
+          <div className="mt-7 grid gap-7 min-[1000px]:grid-cols-2">
             {produk.map(({ id, gambar }) => (
               <article key={id} className="relative overflow-hidden rounded-md bg-[#f0efeb]">
                 <img
@@ -198,10 +186,10 @@ function Beranda() {
                   width={1412}
                   height={478}
                   loading="lazy"
-                  className="h-[170px] w-full object-cover object-right sm:h-[240px] xl:h-auto"
+                  className="w-full object-cover object-right max-[999px]:h-[240px] max-[639px]:h-[170px]"
                 />
-                <div className="flex flex-col justify-center px-5 pb-3 pt-5 sm:absolute sm:inset-0 sm:py-5 sm:pl-10 xl:pl-12">
-                  <h3 className="text-[1.6rem] font-bold leading-[1.02] tracking-[-0.01em] sm:text-4xl xl:text-[2.4rem]">
+                <div className="flex flex-col justify-center px-5 pb-3 pt-5 sm:absolute sm:inset-0 sm:py-5 sm:max-[999px]:pl-10 min-[1000px]:pl-[calc(var(--u)*48)]">
+                  <h3 className="judul-produk">
                     {t.products[id].name.map((baris) => (
                       <span key={baris} className="sm:block">
                         {baris}{" "}
@@ -301,7 +289,7 @@ function Beranda() {
                   }}
                   className="tombol-gelap mt-6"
                 >
-                  {t.quote} <ArrowUpRight aria-hidden className="size-5" />
+                  {t.quote} <ArrowUpRight aria-hidden />
                 </a>
               </div>
             </>

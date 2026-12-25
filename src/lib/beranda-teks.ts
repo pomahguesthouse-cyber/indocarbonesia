@@ -7,7 +7,10 @@ const en = {
   language: "Language",
   eyebrow: "Palm kernel shell carbon",
   title: ["Activated Carbon", "from Indonesia."],
-  lead: "We manufacture and supply activated carbon for water treatment, air purification and industrial processes.",
+  lead: [
+    "We manufacture and supply activated carbon for",
+    "water treatment, air purification and industrial processes.",
+  ],
   explore: "Explore Products",
   productsLabel: "Our products",
   productsTitle: "Choose your carbon grade",
@@ -75,7 +78,10 @@ const id: Teks = {
   language: "Bahasa",
   eyebrow: "Karbon cangkang sawit",
   title: ["Karbon Aktif", "dari Indonesia."],
-  lead: "Kami memproduksi dan memasok karbon aktif untuk pengolahan air, pemurnian udara, dan proses industri.",
+  lead: [
+    "Kami memproduksi dan memasok karbon aktif untuk",
+    "pengolahan air, pemurnian udara, dan proses industri.",
+  ],
   explore: "Lihat Produk",
   productsLabel: "Produk kami",
   productsTitle: "Pilih jenis karbon Anda",
