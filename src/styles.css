@@ -820,3 +820,99 @@
     font-size: calc(var(--u) * 38);
   }
 }
+
+/* Kartu produk: slider di kiri dan nama produk di kanan; di ponsel slider di atas. */
+@utility slider-produk {
+  --tinggi-slider: 290px;
+  position: relative;
+  @media (width >= 600px) {
+    --tinggi-slider: 340px;
+    height: var(--tinggi-slider);
+  }
+  @media (width >= 1000px) {
+    --tinggi-slider: calc(var(--u) * 410);
+  }
+}
+
+@utility slider-bingkai {
+  overflow: hidden;
+  height: var(--tinggi-slider);
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  &:active {
+    cursor: grabbing;
+  }
+  @media (width >= 600px) {
+    width: 60%;
+    mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+}
+
+@utility slider-jalur {
+  display: flex;
+  height: 100%;
+}
+
+@utility slider-gambar {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+@utility slider-karung {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  height: 91%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 10px 12px rgb(1 26 28 / 0.35));
+}
+
+@utility slider-karbon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  /* Tumpukan mengisi sekitar dua pertiga foto; sisanya di luar bingkai. */
+  width: 150%;
+  max-width: none;
+  height: auto;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(transparent, #000 12%);
+}
+
+@utility slider-teks {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25rem 1.25rem 0.5rem;
+  @media (width >= 600px) {
+    position: absolute;
+    inset: 0 0 0 62%;
+    padding: 1rem 0.75rem 1rem 0;
+  }
+}
+
+@utility slider-titik {
+  display: flex;
+  margin: 0.25rem 0 0 -0.6rem;
+  button {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    &::before {
+      width: 0.7rem;
+      height: 0.7rem;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      transition: background-color 200ms ease;
+      content: "";
+    }
+    &[aria-current="true"]::before {
+      background: var(--primary);
+    }
+  }
+}

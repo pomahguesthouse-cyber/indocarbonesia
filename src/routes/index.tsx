@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { FormPenawaran } from "@/components/FormPenawaran";
 import { HeroVideo } from "@/components/HeroVideo";
+import { SliderProduk } from "@/components/SliderProduk";
 import { Logo } from "@/components/Logo";
 import {
   Dialog,
@@ -203,26 +204,13 @@ function Beranda() {
           <p className="mt-2 text-lg leading-relaxed text-muted-foreground">{t.productsText}</p>
           <div className="mt-7 grid gap-7 min-[1000px]:grid-cols-2">
             {produk.map(({ id, gambar, karung }) => (
-              <article key={id} className="relative overflow-hidden rounded-md bg-[#f0efeb]">
-                <div className="relative h-[290px] min-[600px]:h-[340px] min-[1000px]:h-[calc(var(--u)*410)]">
-                  <img
-                    src={gambar}
-                    alt=""
-                    width={1412}
-                    height={478}
-                    loading="lazy"
-                    className="absolute inset-x-0 bottom-0 h-[62%] w-full -scale-x-100 object-cover object-right [mask-image:linear-gradient(transparent,black_25%)]"
-                  />
-                  <img
-                    src={karung}
-                    alt={`${t.products[id].name.join(" ")}, ${t.pack}`}
-                    width={683}
-                    height={979}
-                    loading="lazy"
-                    className="absolute bottom-[4%] left-1/2 h-[91%] w-auto -translate-x-1/2 drop-shadow-[0_10px_12px_rgb(1_26_28/0.35)] min-[600px]:left-[7%] min-[600px]:translate-x-0"
-                  />
-                </div>
-                <div className="flex flex-col justify-center px-5 pb-3 pt-5 min-[600px]:absolute min-[600px]:inset-0 min-[600px]:pb-14 min-[600px]:pt-5 min-[600px]:pl-[62%] min-[600px]:pr-3">
+              <article key={id} className="overflow-hidden rounded-md bg-[#f0efeb]">
+                <SliderProduk
+                  nama={t.products[id].name.join(" ")}
+                  gambar={gambar}
+                  karung={karung}
+                  t={t}
+                >
                   <h3 className="judul-produk">
                     {t.products[id].name.map((baris) => (
                       <span key={baris} className="min-[600px]:block">
@@ -239,7 +227,7 @@ function Beranda() {
                     <span className="border-b border-current">{t.details}</span>
                     <ArrowUpRight aria-hidden className="size-6" />
                   </button>
-                </div>
+                </SliderProduk>
               </article>
             ))}
           </div>

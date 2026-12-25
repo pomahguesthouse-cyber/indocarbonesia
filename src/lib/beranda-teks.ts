@@ -19,6 +19,7 @@ const en = {
     "Both grades are made from palm kernel shell (PKS) biochar that is activated with steam.",
   source: "Raw material: palm kernel shell (PKS) biochar",
   pack: "Packaging: 25 kg bag",
+  slides: ["Show the packaging", "Show the activated carbon"] as [string, string],
   details: "View details",
   close: "Close",
   products: {
@@ -94,6 +95,7 @@ const id: Teks = {
   productsText: "Kedua jenis dibuat dari biochar cangkang sawit (PKS) yang diaktivasi dengan uap.",
   source: "Bahan baku: biochar cangkang sawit (PKS)",
   pack: "Kemasan: karung 25 kg",
+  slides: ["Tampilkan kemasan", "Tampilkan karbon aktif"],
   details: "Lihat rincian",
   close: "Tutup",
   products: {
