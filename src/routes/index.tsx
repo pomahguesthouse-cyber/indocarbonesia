@@ -211,7 +211,7 @@ function Beranda() {
                     width={1412}
                     height={478}
                     loading="lazy"
-                    className="absolute inset-x-0 bottom-0 h-[62%] w-full object-cover object-right [mask-image:linear-gradient(transparent,black_25%)]"
+                    className="absolute inset-x-0 bottom-0 h-[62%] w-full -scale-x-100 object-cover object-right [mask-image:linear-gradient(transparent,black_25%)]"
                   />
                   <img
                     src={karung}
@@ -219,10 +219,10 @@ function Beranda() {
                     width={683}
                     height={979}
                     loading="lazy"
-                    className="absolute bottom-[4%] left-1/2 h-[91%] w-auto -translate-x-1/2 drop-shadow-[0_10px_12px_rgb(1_26_28/0.35)] min-[600px]:left-auto min-[600px]:right-[8%] min-[600px]:translate-x-0"
+                    className="absolute bottom-[4%] left-1/2 h-[91%] w-auto -translate-x-1/2 drop-shadow-[0_10px_12px_rgb(1_26_28/0.35)] min-[600px]:left-[7%] min-[600px]:translate-x-0"
                   />
                 </div>
-                <div className="flex flex-col justify-center px-5 pb-3 pt-5 min-[600px]:absolute min-[600px]:inset-0 min-[600px]:py-5 min-[600px]:pl-10 min-[1000px]:pl-[calc(var(--u)*48)]">
+                <div className="flex flex-col justify-center px-5 pb-3 pt-5 min-[600px]:absolute min-[600px]:inset-0 min-[600px]:pb-14 min-[600px]:pt-5 min-[600px]:pl-[62%] min-[600px]:pr-3">
                   <h3 className="judul-produk">
                     {t.products[id].name.map((baris) => (
                       <span key={baris} className="min-[600px]:block">
