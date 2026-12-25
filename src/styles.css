@@ -381,15 +381,22 @@
   }
 }
 
-/* Ponsel: teks di atas, foto di bawah. Mulai 1000px: susunan persis gambar desain. */
+/* Teks selalu di atas foto. Mulai 1000px: susunan persis gambar desain. */
 @utility hero {
   position: relative;
-  display: flex;
-  flex-direction: column-reverse;
+  min-height: min(40rem, 86svh);
   overflow: hidden;
   background: #010b0c;
   color: oklch(1 0 0);
   scroll-margin-top: 6rem;
+  /* Menggelapkan foto di belakang teks pada layar ponsel dan tablet. */
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(rgb(1 11 12 / 0.66) 42%, rgb(1 11 12 / 0) 74%);
+    content: "";
+  }
   h1 {
     margin-top: 0.9rem;
     font-size: clamp(1.6rem, 8.6vw, 4rem);
@@ -398,8 +405,11 @@
     letter-spacing: -0.02em;
   }
   @media (width >= 1000px) {
-    display: block;
+    min-height: 0;
     height: calc(var(--u) * 527);
+    &::before {
+      display: none;
+    }
     h1 {
       margin-top: calc(var(--u) * 16);
       font-size: calc(var(--u) * 69);
@@ -409,21 +419,21 @@
 }
 
 @utility hero-foto {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 17rem;
+  height: 100%;
   object-fit: cover;
-  object-position: 85% 50%;
+  object-position: 52% 50%;
   @media (width >= 1000px) {
-    position: absolute;
-    inset: 0;
-    height: 100%;
     object-position: right;
   }
 }
 
 @utility hero-isi {
   position: relative;
-  padding: 2.5rem 1.25rem 2rem;
+  z-index: 2;
+  padding: 2.75rem 1.25rem 11rem;
   @media (width >= 1000px) {
     padding: calc(var(--u) * 74) 0 0 calc(var(--u) * 74);
     .tombol-mint {
