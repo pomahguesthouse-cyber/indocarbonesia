@@ -37,6 +37,7 @@ const bagian = ["home", "products", "applications", "about"] as const;
 const produk = [
   { id: "granular", gambar: "/images/granular.webp", karung: "/images/karung-granular.webp" },
   { id: "powdered", gambar: "/images/powdered.webp", karung: "/images/karung-powdered.webp" },
+  { id: "biochar", gambar: "/images/biochar.webp", karung: "/images/karung-biochar.webp" },
 ] as const;
 const KUNCI = "bahasa";
 const wadah = "wadah";
@@ -204,7 +205,10 @@ function Beranda() {
           <p className="mt-2 text-lg leading-relaxed text-muted-foreground">{t.productsText}</p>
           <div className="mt-7 grid gap-7 min-[1000px]:grid-cols-2">
             {produk.map(({ id, gambar, karung }) => (
-              <article key={id} className="overflow-hidden rounded-md bg-[#f0efeb]">
+              <article
+                key={id}
+                className="overflow-hidden rounded-md bg-[#f0efeb] min-[1000px]:last:odd:col-span-2"
+              >
                 <SliderProduk
                   nama={t.products[id].name.join(" ")}
                   gambar={gambar}
@@ -301,7 +305,7 @@ function Beranda() {
                   </DialogDescription>
                 </DialogHeader>
                 <p className="mt-4 font-semibold text-primary">
-                  {t.source}
+                  {detail.source}
                   <br />
                   {t.pack}
                 </p>
@@ -315,7 +319,7 @@ function Beranda() {
                 <a
                   href="#quote"
                   onClick={() => {
-                    setJenis(rinci === "granular" ? 0 : 1);
+                    setJenis(produk.findIndex((p) => p.id === rinci));
                     setRinci(null);
                   }}
                   className="tombol-gelap mt-6"
