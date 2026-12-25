@@ -544,8 +544,9 @@
     letter-spacing: -0.02em;
   }
   @media (width >= 800px) {
+    /* Hampir setinggi layar; tidak lebih pendek dari gambar desain. */
     min-height: 0;
-    height: calc(var(--u) * 527 + var(--tinggi-header));
+    height: max(90svh, calc(var(--u) * 527 + var(--tinggi-header)));
     h1 {
       margin-top: calc(var(--u) * 16);
       font-size: calc(var(--u) * 69);
@@ -553,10 +554,10 @@
     }
   }
   @media (600px <= width < 800px) {
-    min-height: calc(clamp(30rem, 68svh, 40rem) + var(--tinggi-header));
+    min-height: max(90svh, calc(30rem + var(--tinggi-header)));
   }
   @media (800px <= width < 1000px) {
-    height: calc(clamp(343px, 65svh, 460px) + var(--tinggi-header));
+    height: max(90svh, calc(343px + var(--tinggi-header)));
   }
 }
 
@@ -568,10 +569,10 @@
   object-fit: cover;
   object-position: 52% 50%;
   @media (width >= 800px) {
-    object-position: 8% 50%;
+    object-position: 60% 50%;
   }
   @media (800px <= width < 1000px) {
-    object-position: 22% 50%;
+    object-position: 60% 50%;
   }
 }
 
@@ -646,7 +647,12 @@
   z-index: 2;
   padding: 2.75rem 1.25rem 11rem;
   @media (width >= 800px) {
-    padding: calc(var(--u) * 74) 0 0 calc(var(--u) * 74);
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0 0 0 calc(var(--u) * 74);
     .tombol-mint {
       min-height: calc(var(--u) * 58);
       margin-top: calc(var(--u) * 33);
@@ -655,11 +661,6 @@
     }
   }
   @media (800px <= width < 1000px) {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
     padding: 0 0 0 1.5rem;
     .tombol-mint {
       min-height: 3rem;
