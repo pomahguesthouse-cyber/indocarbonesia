@@ -34,8 +34,8 @@ export const Route = createFileRoute("/")({
 
 const bagian = ["home", "products", "applications", "about"] as const;
 const produk = [
-  { id: "granular", gambar: "/images/granular.webp" },
-  { id: "powdered", gambar: "/images/powdered.webp" },
+  { id: "granular", gambar: "/images/granular.webp", karung: "/images/karung-granular.webp" },
+  { id: "powdered", gambar: "/images/powdered.webp", karung: "/images/karung-powdered.webp" },
 ] as const;
 const KUNCI = "bahasa";
 const wadah = "wadah";
@@ -283,22 +283,30 @@ function Beranda() {
       </footer>
 
       <Dialog open={rinci !== null} onOpenChange={(buka) => !buka && setRinci(null)}>
-        <DialogContent className="beranda max-h-[90vh] max-w-xl overflow-y-auto bg-white p-0 text-foreground">
+        <DialogContent className="beranda max-h-[92svh] max-w-xl overflow-y-auto bg-white p-0 min-[600px]:max-w-[min(56rem,94vw)] text-foreground">
           {rinci && detail && (
-            <>
-              <img
-                src={produk.find((p) => p.id === rinci)?.gambar}
-                alt=""
-                className="h-48 w-full object-cover object-right"
-              />
-              <div className="px-6 pb-7">
+            <div className="grid min-[600px]:grid-cols-[2fr_3fr]">
+              <div className="grid place-items-center bg-[#e6e8e5] p-6">
+                <img
+                  src={produk.find((p) => p.id === rinci)?.karung}
+                  alt={`${detail.name.join(" ")}, ${t.pack}`}
+                  width={683}
+                  height={979}
+                  className="h-auto max-h-[42svh] w-auto max-w-full drop-shadow-[0_10px_14px_rgb(1_26_28/0.28)] min-[600px]:max-h-[70svh]"
+                />
+              </div>
+              <div className="self-center px-6 py-7 min-[600px]:pr-10">
                 <DialogHeader className="text-left">
                   <DialogTitle className="text-3xl font-bold">{detail.name.join(" ")}</DialogTitle>
                   <DialogDescription className="text-base leading-relaxed">
                     {detail.text}
                   </DialogDescription>
                 </DialogHeader>
-                <p className="mt-4 font-semibold text-primary">{t.source}</p>
+                <p className="mt-4 font-semibold text-primary">
+                  {t.source}
+                  <br />
+                  {t.pack}
+                </p>
                 <h3 className="mt-5 font-bold">{detail.usesTitle}</h3>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   {detail.uses.map((u) => (
@@ -317,7 +325,7 @@ function Beranda() {
                   {t.quote} <ArrowUpRight aria-hidden />
                 </a>
               </div>
-            </>
+            </div>
           )}
         </DialogContent>
       </Dialog>
