@@ -42,6 +42,7 @@ const wadah = "wadah";
 function Beranda() {
   const [bahasa, setBahasa] = useState<Bahasa>("en");
   const [aktif, setAktif] = useState<string>("home");
+  const [diAtasHero, setDiAtasHero] = useState(true);
   const [menu, setMenu] = useState(false);
   const [rinci, setRinci] = useState<(typeof produk)[number]["id"] | null>(null);
   const [jenis, setJenis] = useState(0);
@@ -69,6 +70,24 @@ function Beranda() {
       if (el) amati.observe(el);
     });
     return () => amati.disconnect();
+  }, []);
+
+  // Kaca gelap selama header menutupi hero, kaca terang di atas bagian lain.
+  useEffect(() => {
+    const periksa = () => {
+      const hero = document.getElementById("home");
+      const header = document.querySelector("header");
+      if (hero && header) {
+        setDiAtasHero(hero.getBoundingClientRect().bottom > header.offsetHeight);
+      }
+    };
+    periksa();
+    window.addEventListener("scroll", periksa, { passive: true });
+    window.addEventListener("resize", periksa);
+    return () => {
+      window.removeEventListener("scroll", periksa);
+      window.removeEventListener("resize", periksa);
+    };
   }, []);
 
   function pilihBahasa(b: Bahasa) {
@@ -109,10 +128,15 @@ function Beranda() {
 
   return (
     <div className="beranda min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b [@media(height<500px)]:static border-border/60 bg-white">
+      <header className={`header-kaca ${diAtasHero ? "header-gelap" : ""}`}>
         <div className="kepala">
           <a href="#home" aria-label="Indocarbonesia" className="kepala-logo">
-            <Logo className="h-full w-auto" />
+            <span className={diAtasHero ? "opacity-0" : ""} aria-hidden={diAtasHero}>
+              <Logo className="h-full w-auto" />
+            </span>
+            <span className={diAtasHero ? "" : "opacity-0"} aria-hidden={!diAtasHero}>
+              <Logo terang className="h-full w-auto" />
+            </span>
           </a>
           <nav aria-label={t.menu} className="kepala-menu">
             {tautan}
@@ -134,7 +158,7 @@ function Beranda() {
           </button>
         </div>
         {menu && (
-          <div className="grid justify-items-start gap-4 border-t px-5 pb-7 pt-4 min-[600px]:hidden">
+          <div className="menu-buka">
             {tautan}
             {pilihan}
             <a href="#quote" onClick={() => setMenu(false)} className="tombol-gelap">

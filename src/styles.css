@@ -194,6 +194,13 @@
   font-family: Hind, "Segoe UI", sans-serif;
   /* 1 piksel pada gambar desain (lebar 1536). Menu dan hero ikut membesar bersama layar. */
   --u: calc(clamp(1000px, 100vw, 2200px) / 1536);
+  --tinggi-header: 4.5rem;
+  @media (600px <= width < 800px) {
+    --tinggi-header: 6.5rem;
+  }
+  @media (width >= 800px) {
+    --tinggi-header: calc(var(--u) * 85);
+  }
 
   h1,
   h2,
@@ -210,6 +217,80 @@
   }
   @media (800px <= width < 1000px) {
     padding-inline: 1.5rem;
+  }
+}
+
+/* Header kaca yang menutupi bagian atas hero. Kacanya di ::before supaya menu yang
+   terbuka di ponsel dapat memakai efek kacanya sendiri. */
+@utility header-kaca {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--tinggi-header);
+  margin-bottom: calc(var(--tinggi-header) * -1);
+  transition: color 200ms ease;
+  &::before,
+  .menu-buka {
+    border-bottom: 1px solid rgb(1 40 44 / 0.12);
+    background: rgb(255 255 255 / 0.74);
+    backdrop-filter: blur(18px) saturate(1.6);
+    transition: background-color 200ms ease;
+  }
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+  }
+  @media (height < 500px) {
+    position: relative;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    &::before,
+    .menu-buka {
+      background: oklch(1 0 0);
+    }
+  }
+}
+
+@utility header-gelap {
+  --primary: #66f3ce;
+  color: oklch(1 0 0);
+  &::before {
+    border-color: rgb(255 255 255 / 0.2);
+    background:
+      linear-gradient(rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.02)), rgb(1 26 28 / 0.14);
+    /* Meredupkan foto di balik kaca supaya teks putih dan mint tetap terbaca. */
+    backdrop-filter: blur(18px) saturate(1.7) brightness(0.58);
+  }
+  .menu-buka {
+    border-color: rgb(255 255 255 / 0.2);
+    background: rgb(1 26 28 / 0.78);
+  }
+  .tombol-gelap {
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+    &:hover {
+      background: rgb(255 255 255 / 0.24);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    &::before,
+    .menu-buka {
+      background: #011a1c;
+    }
+  }
+}
+
+@utility menu-buka {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1rem 1.25rem 1.75rem;
+  @media (width >= 600px) {
+    display: none;
   }
 }
 
@@ -236,7 +317,13 @@
 }
 
 @utility kepala-logo {
+  display: grid;
   flex-shrink: 0;
+  > span {
+    grid-area: 1 / 1;
+    height: inherit;
+    transition: opacity 200ms ease;
+  }
   height: 2.5rem;
   @media (width >= 800px) {
     height: calc(var(--u) * 60);
@@ -444,11 +531,11 @@
    lipat (sekitar 816 dan 890px mendatar, 616 dan 626px tegak) punya penyesuaian sendiri. */
 @utility hero {
   position: relative;
-  min-height: min(40rem, 86svh);
+  min-height: min(44.5rem, 96svh);
+  padding-top: var(--tinggi-header);
   overflow: hidden;
   background: #010b0c;
   color: oklch(1 0 0);
-  scroll-margin-top: 6rem;
   /* Menggelapkan foto di belakang teks pada layar ponsel dan tablet. */
   &::before {
     position: absolute;
@@ -466,7 +553,7 @@
   }
   @media (width >= 800px) {
     min-height: 0;
-    height: calc(var(--u) * 527);
+    height: calc(var(--u) * 527 + var(--tinggi-header));
     &::before {
       display: none;
     }
@@ -477,10 +564,10 @@
     }
   }
   @media (600px <= width < 800px) {
-    min-height: clamp(30rem, 68svh, 40rem);
+    min-height: calc(clamp(30rem, 68svh, 40rem) + var(--tinggi-header));
   }
   @media (800px <= width < 1000px) {
-    height: clamp(343px, 65svh, 460px);
+    height: calc(clamp(343px, 65svh, 460px) + var(--tinggi-header));
   }
 }
 
@@ -492,10 +579,10 @@
   object-fit: cover;
   object-position: 52% 50%;
   @media (width >= 800px) {
-    object-position: right;
+    object-position: 8% 50%;
   }
   @media (800px <= width < 1000px) {
-    object-position: 38% 50%;
+    object-position: 22% 50%;
   }
 }
 
